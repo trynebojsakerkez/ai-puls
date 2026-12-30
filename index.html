@@ -1,6 +1,8 @@
 async function loadNews() {
-    const response = await fetch('news.json');
-    const news = await response.json();
+    try {
+        const response = await fetch('news.json'); // Mora biti 'news.json'
+        if (!response.ok) throw new Error("Ne mogu učitati news.json");
+        const news = await response.json();
         const container = document.getElementById('news-grid');
         
         container.innerHTML = ''; // Očisti loader
