@@ -9,7 +9,7 @@ feeds = [
 all_news = []
 for url in feeds:
     feed = feedparser.parse(url)
-    for entry in feed.entries[:5]:
+    for entry in feed.entries[:6]:
         all_news.append({
             "title": entry.title,
             "link": entry.link,
