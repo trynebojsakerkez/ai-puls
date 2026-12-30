@@ -1,6 +1,27 @@
 async function loadNews() {
     try {
-        const response = await fetch('news.json'); // Mora biti 'news.json'
-        if (!response.ok) throw new Error("Ne mogu učitati news.json");
+        const response = await fetch('news.json'); // Čita tvoj lokalni fajl
         const news = await response.json();
-        // ... ostatak koda
+        const container = document.getElementById('news-grid');
+        
+        container.innerHTML = ''; // Očisti loader
+        
+        news.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'news-card reveal';
+            card.innerHTML = `
+                <div class="news-card-body">
+                    <h3>${item.title}</h3>
+                    <p>${item.summary}</p>
+                    <div class="news-card-footer">
+                        <a href="${item.link}" target="_blank" class="btn-read">Pročitaj cijelu vijest →</a>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    } catch (err) {
+        console.error("Greška pri učitavanju:", err);
+    }
+}
+loadNews();
