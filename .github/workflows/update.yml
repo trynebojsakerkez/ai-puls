@@ -1,0 +1,24 @@
+name: Update News
+on:
+  schedule:
+    - cron: '0 * * * *' # Ažurira se svaki puni sat
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with: {python-version: '3.9'}
+      - name: Install feedparser
+        run: pip install feedparser
+      - name: Run script
+        run: python fetch_news.py
+      - name: Commit files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add news.json
+          git commit -m "Update news.json" || exit 0
+          git push
