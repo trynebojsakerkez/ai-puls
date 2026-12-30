@@ -1,7 +1,7 @@
-name: Update News
+name: Update AI News
 on:
   schedule:
-    - cron: '0 * * * *' # Ažurira se svaki puni sat
+    - cron: '0 */6 * * *' # Svakih 6 sati
   workflow_dispatch:
 jobs:
   build:
@@ -11,14 +11,14 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with: {python-version: '3.9'}
-      - name: Install feedparser
+      - name: Install dependencies
         run: pip install feedparser
-      - name: Run script
+      - name: Run Scraper
         run: python fetch_news.py
-      - name: Commit files
+      - name: Commit and Push
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
           git add news.json
-          git commit -m "Update news.json" || exit 0
+          git commit -m "Automatsko ažuriranje vijesti" || exit 0
           git push
